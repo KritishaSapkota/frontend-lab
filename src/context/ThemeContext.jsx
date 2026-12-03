@@ -1,4 +1,3 @@
-
 import {
   createContext,
   useContext,
@@ -9,11 +8,18 @@ import {
 const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(
-    () => localStorage.getItem('theme') ?? 'light'
+  
+const [theme, setTheme] = useState(() => {
+  return (
+    localStorage.getItem('theme') ??
+    (window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light')
   );
+});
 
-  useEffect(() => {
+
+useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem('theme', theme);
   }, [theme]);

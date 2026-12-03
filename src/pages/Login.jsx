@@ -2,6 +2,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import { Card } from '../components/ui/Card';
+import { Button } from '../components/ui/Button';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -23,29 +25,39 @@ export default function Login() {
   };
 
   return (
-    <section className="login-box">
-      <h1>Login</h1>
+    <div className="mx-auto max-w-md">
+      <Card className="space-y-5">
+        <div>
+          <h1 className="text-3xl font-bold">Login</h1>
+          <p className="mt-2 text-muted">
+            Enter any valid email to test the login.
+          </p>
+        </div>
 
-      <p>Enter any valid email to test the login.</p>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(event) => {
+              setEmail(event.target.value);
+              setError('');
+            }}
+            required
+            className="w-full rounded-card border border-line bg-bg px-4 py-3 text-fg outline-none focus-visible:outline-2 focus-visible:outline-primary"
+          />
 
-      <form onSubmit={handleSubmit}>
-        <input
-          type="email"
-          placeholder="Enter your email"
-          value={email}
-          onChange={event => {
-            setEmail(event.target.value);
-            setError('');
-          }}
-          required
-        />
+          {error && (
+            <p className="text-sm text-red-500" role="alert">
+              {error}
+            </p>
+          )}
 
-        {error && <p className="error">{error}</p>}
-
-        <button type="submit" className="primary-btn">
-          Login
-        </button>
-      </form>
-    </section>
+          <Button type="submit" className="w-full justify-center">
+            Login
+          </Button>
+        </form>
+      </Card>
+    </div>
   );
 }

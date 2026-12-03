@@ -1,53 +1,98 @@
 
 import { useParams, Link } from 'react-router-dom';
-
-const users = [
-  {
-    id: 1,
-    name: 'Rahul Sharma',
-    email: 'rahul@example.com',
-    role: 'Frontend Developer'
-  },
-  {
-    id: 2,
-    name: 'Priya Thapa',
-    email: 'priya@example.com',
-    role: 'UI Designer'
-  },
-  {
-    id: 3,
-    name: 'Aarav Karki',
-    email: 'aarav@example.com',
-    role: 'Backend Developer'
-  },
-  {
-    id: 4,
-    name: 'Sita Gurung',
-    email: 'sita@example.com',
-    role: 'Full Stack Developer'
-  }
-];
+import { Card } from '../components/ui/Card';
+import { Button } from '../components/ui/Button';
+import { useUser } from '../hooks/useUsers.js';
 
 export default function UserDetail() {
   const { id } = useParams();
 
-  const user = users.find(
-    item => item.id === Number(id)
-  );
+  const {
+    data: user,
+    isPending,
+    isError,
+    error,
+    refetch,
+  } = useUser(id);
 
-  if (!user) {
-    return <h2>User not found!</h2>;
+  // Loading state
+  if (isPending) {
+    return <p role="status">Loading user details...</p>;
   }
 
-  return (
-    <section className="user-card">
-      <h1>User Details</h1>
-      <h2>{user.name}</h2>
-      <p>ID: {user.id}</p>
-      <p>Email: {user.email}</p>
-      <p>Role: {user.role}</p>
+  // Error state
+  if (isError) {
+    return (
+      <Card className="mx-auto max-w-xl space-y-4">
+        <p role="alert">
+          Failed to load user: {error.message}
+        </p>
+        <Button onClick={() => refetch()}>
+          Retry
+        </Button>
+        <Link to="/users">
+          <Button variant="ghost">Back to Users</Button>
+        </Link>
+      </Card>
+    );
+  }
 
-      <Link to="/users">← Back to Users</Link>
-    </section>
+  // User not found
+  if (!user || !user.id) {
+    return (
+      <Card className="mx-auto max-w-xl space-y-4">
+        <h2 className="text-2xl font-bold">
+          User not found!
+        </h2>
+        <Link to="/users">
+          <Button variant="ghost">Back to Users</Button>
+        </Link>
+      </Card>
+    );
+  }
+
+  // Success state
+  return (
+    <div className="mx-auto max-w-2xl">
+      <Card className="space-y-5">
+        <h1 className="text-3xl font-bold">
+          User Details
+        </h1>
+
+        <h2 className="text-xl font-semibold">
+          {user.name}
+        </h2>
+
+        <div className="space-y-3 text-muted">
+          <p>
+            ID: <span className="text-fg">{user.id}</span>
+          </p>
+
+          <p>
+            Email: <span className="text-fg">{user.email}</span>
+          </p>
+
+          <p>
+            Phone: <span className="text-fg">{user.phone}</span>
+          </p>
+
+          <p>
+            Website: <span className="text-fg">{user.website}</span>
+          </p>
+
+          <p>
+            Company: <span className="text-fg">{user.company?.name}</span>
+          </p>
+
+          <p>
+            City: <span className="text-fg">{user.address?.city}</span>
+          </p>
+        </div>
+
+        <Link to="/users">
+          <Button variant="ghost">← Back to Users</Button>
+        </Link>
+      </Card>
+    </div>
   );
 }

@@ -1,62 +1,30 @@
 
-# Assignment 1.2 – UI Frameworks (React)
+# Assignment 1.4 – Notes
 
-**Student:** Kritisha Sapkota
+## 1. Server State vs Client State
 
-**Project:** frontend-lab
+Server state is data stored on a server, such as users,
+posts and orders. TanStack Query manages server state.
 
-**Technologies:**
-- React 19
-- Vite
-- React Router DOM
-- JavaScript
-- CSS
+Client state is data stored in the browser, such as
+theme, search and modal visibility. Zustand manages
+client state.
 
-## Features
+## 2. Why choose Redux Toolkit over Zustand?
 
-1. Multiple pages and navigation.
-2. User listing and user details.
-3. Dynamic routing using useParams.
-4. Light and dark theme using Context API.
-5. Authentication using AuthContext.
-6. Protected profile route.
-7. Custom useLocalStorage hook.
-8. Persistent user search.
-9. Window resize listener with cleanup.
-10. 404 Not Found page.
+Redux Toolkit is better for large and complex
+applications that need predictable state management,
+middleware, strict conventions and powerful DevTools.
 
-## StrictMode Observation
+## 3. What does staleTime do?
 
-React StrictMode runs an additional setup and cleanup cycle for effects
-during development to help identify bugs.
+staleTime defines how long fetched data is considered
+fresh. During this time, TanStack Query does not
+automatically refetch the data just because it is
+used again.
 
-I learned that event listeners must be cleaned up properly.
-The resize listener is removed when the component unmounts,
-which prevents unnecessary listeners and memory leaks.
+## 4. Why use invalidateQueries?
 
-## Short Answers
-
-### 1. CSR vs SSR vs SSG
-
-CSR (Client-Side Rendering):
-The browser renders the page using JavaScript.
-Use case: Interactive dashboards.
-
-SSR (Server-Side Rendering):
-The server generates HTML for each request.
-Use case: Personalized websites.
-
-SSG (Static Site Generation):
-HTML pages are generated during the build process.
-Use case: Blogs and documentation websites.
-
-### 2. What is Hydration?
-
-Hydration is the process of attaching JavaScript functionality
-and event handlers to HTML that was already rendered by the server.
-
-### 3. When is Context the wrong tool?
-
-Context is not ideal for frequently changing or complex global state,
-large data-fetching requirements, or state that is only needed by
-a small part of the component tree.
+invalidateQueries marks cached data as stale so active
+queries can fetch the latest data from the server.
+It is preferred when the server is the source of truth.
