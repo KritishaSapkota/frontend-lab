@@ -1,46 +1,29 @@
+# Assignment 1.4 – Notes
 
-# Frontend Lab – Design Tokens
+## 1. Server State vs Client State
 
-Design tokens are reusable values that maintain consistent styling throughout the application.
+Server state is data stored on a server, such as users,
+posts and orders. TanStack Query manages server state.
 
-## Color Tokens
+Client state is data stored in the browser, such as
+theme, search and modal visibility. Zustand manages
+client state.
 
-| Token | Light Mode | Dark Mode | Usage |
-|---|---|---|---|
-| --bg | #f8fafc | #0b1220 | Main background |
-| --surface | #ffffff | #131c2e | Cards and navbar |
-| --text | #0f172a | #e2e8f0 | Main text |
-| --muted | #64748b | #94a3b8 | Secondary text |
-| --primary | #0ea5e9 | #38bdf8 | Buttons and links |
-| --primary-contrast | #ffffff | #06202e | Text on primary |
-| --border | #e2e8f0 | #243049 | Borders |
+## 2. Why choose Redux Toolkit over Zustand?
 
-## Other Tokens
+Redux Toolkit is better for large and complex
+applications that need predictable state management,
+middleware, strict conventions and powerful DevTools.
 
-| Token | Value | Usage |
-|---|---|---|
-| --radius | 0.75rem | Rounded corners |
-| --font-sans | Inter, system-ui, sans-serif | Default font |
+## 3. What does staleTime do?
 
-## Dark Mode
+staleTime defines how long fetched data is considered
+fresh. During this time, TanStack Query does not
+automatically refetch the data just because it is
+used again.
 
-Dark mode uses the `[data-theme="dark"]` CSS selector to change token values.
+## 4. Why use invalidateQueries?
 
-## Tailwind CSS
-
-The `@theme inline` directive exposes CSS variables as Tailwind utilities.
-
-Examples:
-- `bg-bg`
-- `bg-surface`
-- `text-fg`
-- `text-muted`
-- `bg-primary`
-- `rounded-card`
-
-## Benefits
-
-- Consistent application design.
-- Easy global theme changes.
-- Reusable styling values.
-- Better maintainability.
+invalidateQueries marks cached data as stale so active
+queries can fetch the latest data from the server.
+It is preferred when the server is the source of truth.
