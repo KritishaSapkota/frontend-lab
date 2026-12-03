@@ -1,81 +1,39 @@
-
-import { useLocalStorage } from '../hooks/useLocalStorage.js';
-import UserCard from '../components/UserCard.jsx';
-import { useEffect, useState } from 'react';
+import { Card } from '../components/ui/Card';
+import { Button } from '../components/ui/Button';
+import { Link } from 'react-router-dom';
 
 const users = [
-  {
-    id: 1,
-    name: 'Rahul Sharma',
-    email: 'rahul@example.com',
-    role: 'Frontend Developer'
-  },
-  {
-    id: 2,
-    name: 'Priya Thapa',
-    email: 'priya@example.com',
-    role: 'UI Designer'
-  },
-  {
-    id: 3,
-    name: 'Aarav Karki',
-    email: 'aarav@example.com',
-    role: 'Backend Developer'
-  },
-  {
-    id: 4,
-    name: 'Sita Gurung',
-    email: 'sita@example.com',
-    role: 'Full Stack Developer'
-  }
+  { id: 1, name: 'John Doe', email: 'john@example.com' },
+  { id: 2, name: 'Jane Smith', email: 'jane@example.com' },
+  { id: 3, name: 'Alex Brown', email: 'alex@example.com' },
 ];
 
-export default function Users() {
-  const [search, setSearch] = useLocalStorage(
-    'user-search',
-    ''
-  );
-
-  const [width, setWidth] = useState(window.innerWidth);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setWidth(window.innerWidth);
-    };
-
-    window.addEventListener('resize', handleResize);
-
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
-
-  const filteredUsers = users.filter(user =>
-    user.name.toLowerCase().includes(search.toLowerCase())
-  );
-
+function Users() {
   return (
-    <section>
-      <h1>Our Users</h1>
+    <div>
+      <h1 className="text-3xl font-bold mb-6">
+        Users
+      </h1>
 
-      <input
-        type="text"
-        placeholder="Search users..."
-        value={search}
-        onChange={event => setSearch(event.target.value)}
-      />
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {users.map((user) => (
+          <li key={user.id}>
+            <Card>
+              <h2 className="text-xl font-semibold">
+                {user.name}
+              </h2>
 
-      <p>Viewport width: {width}px</p>
+              <p className="text-muted">{user.email}</p>
 
-      <div className="user-grid">
-        {filteredUsers.length > 0 ? (
-          filteredUsers.map(user => (
-            <UserCard key={user.id} user={user} />
-          ))
-        ) : (
-          <p>No users found.</p>
-        )}
-      </div>
-    </section>
+              <Link to={`/users/${user.id}`}>
+                <Button>View Details</Button>
+              </Link>
+            </Card>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
+
+export default Users;
