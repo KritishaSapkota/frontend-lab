@@ -1,5 +1,8 @@
 
+
 import { useParams, Link } from 'react-router-dom';
+import { Card } from '../components/ui/Card';
+import { Button } from '../components/ui/Button';
 
 const users = [
   {
@@ -36,18 +39,33 @@ export default function UserDetail() {
   );
 
   if (!user) {
-    return <h2>User not found!</h2>;
+    return (
+      <Card className="mx-auto max-w-xl space-y-4">
+        <h2 className="text-2xl font-bold">User not found!</h2>
+        <Link to="/users">
+          <Button variant="ghost">Back to Users</Button>
+        </Link>
+      </Card>
+    );
   }
 
   return (
-    <section className="user-card">
-      <h1>User Details</h1>
-      <h2>{user.name}</h2>
-      <p>ID: {user.id}</p>
-      <p>Email: {user.email}</p>
-      <p>Role: {user.role}</p>
+    <div className="mx-auto max-w-2xl">
+      <Card className="space-y-5">
+        <h1 className="text-3xl font-bold">User Details</h1>
 
-      <Link to="/users">← Back to Users</Link>
-    </section>
+        <h2 className="text-xl font-semibold">{user.name}</h2>
+
+        <div className="space-y-3 text-muted">
+          <p>ID: <span className="text-fg">{user.id}</span></p>
+          <p>Email: <span className="text-fg">{user.email}</span></p>
+          <p>Role: <span className="text-fg">{user.role}</span></p>
+        </div>
+
+        <Link to="/users">
+          <Button variant="ghost">← Back to Users</Button>
+        </Link>
+      </Card>
+    </div>
   );
 }
